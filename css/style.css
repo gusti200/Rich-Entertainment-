@@ -94,6 +94,19 @@ nav.container {
   margin-top: 4px;
 }
 
+.footer-brand .brand {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "rich dot"
+    "small small";
+  align-items: baseline;
+  justify-content: start;
+}
+
+.footer-brand .brand span  { grid-area: dot; }
+.footer-brand .brand small { grid-area: small; }
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -1020,6 +1033,36 @@ footer {
 /* Animations */
 .reveal {
   animation: fadeUp 0.7s ease both;
+}
+
+.marquee {
+  overflow: hidden;
+  background: #ED702D;
+  color: #fff;
+  padding: 16px 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: scroll 25s linear infinite;
+}
+
+.marquee-track span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Geser tepat sebesar setengah lebar track (karena isinya diduplikat) */
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* Opsional: berhenti saat di-hover */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 @keyframes fadeUp {
