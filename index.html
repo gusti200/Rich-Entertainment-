@@ -409,14 +409,14 @@
         <div class="benefit-item">
           <div class="benefit-item-icon">🎙️</div>
           <div>
-            <strong>Host TikTok LIVE</strong>
+            <strong>Host Agency LIVE</strong>
             <span>Fokus pada siaran broadcast harian, interaksi panggung virtual, gift diamond, serta event duel PK antar-host.</span>
           </div>
         </div>
         <div class="benefit-item">
           <div class="benefit-item-icon">🚀</div>
           <div>
-            <strong>Kreator TikTok GO</strong>
+            <strong>Kreator Agency GO</strong>
             <span>Fokus pada pertumbuhan video pendek, konten affiliate, optimasi engagement, dan endorsement kemitraan.</span>
           </div>
         </div>
@@ -431,11 +431,11 @@
 
       <div class="register-form reveal">
         <div class="type-switch">
-          <button class="switch-btn active" id="btnLive" onclick="setProgramType('live')" type="button">Host TikTok LIVE</button>
-          <button class="switch-btn" id="btnGo" onclick="setProgramType('go')" type="button">Kreator TikTok GO</button>
+          <button class="switch-btn active" id="btnLive" onclick="setProgramType('live')" type="button">Host Agency LIVE</button>
+          <button class="switch-btn" id="btnGo" onclick="setProgramType('go')" type="button">Kreator Agency GO</button>
         </div>
 
-        <h3 id="formTitle">Pendaftaran Host TikTok LIVE</h3>
+        <h3 id="formTitle">Pendaftaran Host Agency LIVE</h3>
         <p class="form-description" id="formDesc">Isi identitas diri untuk registrasi sesi casting dan evaluasi awal host live streaming.</p>
 
         <form id="registrationForm">
@@ -601,6 +601,15 @@
       <button class="btn btn-primary" style="margin-top:10px; width:100%" type="submit">Kirim via WhatsApp ↗</button>
     </form>
   </div>
+</div>
+
+<!-- LIGHTBOX GAMBAR EVENT -->
+<div class="lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup">×</button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
 </div>
 
 <footer>

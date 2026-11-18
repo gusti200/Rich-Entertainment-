@@ -83,18 +83,18 @@ function setProgramType(type) {
   if (type === 'live') {
     btnLive.classList.add('active');
     btnGo.classList.remove('active');
-    title.textContent = 'Pendaftaran Host TikTok LIVE';
+    title.textContent = 'Pendaftaran Host Agency LIVE';
     desc.textContent = 'Isi identitas diri untuk registrasi sesi casting dan evaluasi awal host live streaming.';
-    programInput.value = 'Host TikTok LIVE';
+    programInput.value = 'Host Agency LIVE';
     liveFields.style.display = 'block';
     goFields.style.display = 'none';
     submitBtn.textContent = 'Kirim Pendaftaran via WhatsApp ↗';
   } else {
     btnGo.classList.add('active');
     btnLive.classList.remove('active');
-    title.textContent = 'Pendaftaran Kreator TikTok GO';
+    title.textContent = 'Pendaftaran Kreator Agency GO';
     desc.textContent = 'Isi data diri untuk program akselerasi pertumbuhan followers, monetisasi, dan partnership TikTok GO.';
-    programInput.value = 'Kreator TikTok GO';
+    programInput.value = 'Kreator Agenvcy GO';
     liveFields.style.display = 'none';
     goFields.style.display = 'block';
     submitBtn.textContent = 'Kirim Pendaftaran via WhatsApp ↗';
@@ -158,3 +158,61 @@ if (regForm) {
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   });
 }
+
+(function () {
+  const lightbox = document.getElementById('imgLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbClose = document.getElementById('lightboxClose');
+  if (!lightbox) return;
+
+  let lastFocus = null;
+
+  function openLightbox(src, alt, caption) {
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = caption || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lbImg.src = '';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.event-card').forEach(function (card) {
+    const img = card.querySelector('img');
+    if (!img) return;
+
+    const title = card.querySelector('h3');
+    card.classList.add('is-clickable');
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Lihat gambar: ' + (title ? title.textContent.trim() : img.alt));
+
+    const show = function () {
+      openLightbox(img.currentSrc || img.src, img.alt, title ? title.textContent.trim() : '');
+    };
+
+    card.addEventListener('click', show);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        show();
+      }
+    });
+  });
+
+  // Tutup: klik area gelap, tombol ×, atau tombol Esc
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target === lbClose) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
