@@ -94,7 +94,7 @@ function setProgramType(type) {
     btnLive.classList.remove('active');
     title.textContent = 'Pendaftaran Kreator Agency GO';
     desc.textContent = 'Isi data diri untuk program akselerasi pertumbuhan followers, monetisasi, dan partnership TikTok GO.';
-    programInput.value = 'Kreator Agenvcy GO';
+    programInput.value = 'Kreator Agency GO';
     liveFields.style.display = 'none';
     goFields.style.display = 'block';
     submitBtn.textContent = 'Kirim Pendaftaran via WhatsApp ↗';
@@ -133,23 +133,24 @@ if (regForm) {
     } else {
       dynamicText = [
         'Niche Konten: ' + getVal('nicheGo'),
-        'Followers Saat Ini: ' + getVal('followersGo')
+        'Followers Saat Ini: ' + getVal('followersGo'),
+        'Level TikTok: ' + getVal('levelGo')
       ].join('\n');
     }
 
     const messageLines = [
-      '⚡ *REGISTRASI KREATOR - RICH ENTERTAINMENT* ⚡',
+      '*REGISTRASI KREATOR - RICH ENTERTAINMENT*',
       '----------------------------------------',
-      '📌 *Program:* ' + program,
-      '👤 *Nama Lengkap:* ' + getVal('nama'),
-      '🎂 *Usia:* ' + getVal('usia') + ' tahun',
-      '📱 *WhatsApp:* ' + getVal('telepon'),
-      '📍 *Domisili:* ' + getVal('domisili'),
-      '🔗 *Username TikTok:* ' + getVal('akun'),
+      '*Program:* ' + program,
+      '*Nama Lengkap:* ' + getVal('nama'),
+      '*Usia:* ' + getVal('usia') + ' tahun',
+      '*WhatsApp:* ' + getVal('telepon'),
+      '*Domisili:* ' + getVal('domisili'),
+      '*Username TikTok:* ' + getVal('akun'),
       '----------------------------------------',
       dynamicText,
       '----------------------------------------',
-      '📝 *Target / Motivasi:*',
+      '*Target / Motivasi:*',
       getVal('targetKarier')
     ];
 
@@ -215,4 +216,69 @@ if (regForm) {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
+})();
+
+
+// Pagination untuk section "Karier di Balik Layar"
+// Pasang di index.html SETELAH script.js:  <script src="js/pagination-karier.js" defer></script>
+(function () {
+  const grid = document.querySelector('#karier .jobs-grid');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.job-card'));
+  const pager = document.createElement('nav');
+  pager.className = 'pager';
+  pager.setAttribute('aria-label', 'Halaman lowongan');
+  grid.after(pager);
+
+  let page = 1;
+  const perPage = () => (window.innerWidth <= 600 ? 4 : 6);
+
+  function render(scrollToTop) {
+    const size = perPage();
+    const total = Math.max(1, Math.ceil(cards.length / size));
+    page = Math.min(Math.max(page, 1), total);
+
+    cards.forEach((card, i) => {
+      const show = i >= (page - 1) * size && i < page * size;
+      card.hidden = !show;
+      if (show) { // putar ulang animasi masuk
+        card.classList.remove('reveal');
+        void card.offsetWidth;
+        card.classList.add('reveal');
+      }
+    });
+
+    pager.innerHTML = '';
+    if (total === 1) return;
+
+    const info = document.createElement('p');
+    info.className = 'pager-info';
+    info.textContent = 'Halaman ' + page + ' dari ' + total + ' • ' + cards.length + ' posisi';
+    pager.appendChild(info);
+
+    const btn = (label, target, opts = {}) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      if (opts.aria) b.setAttribute('aria-label', opts.aria);
+      if (opts.disabled) b.disabled = true;
+      if (opts.active) { b.classList.add('active'); b.setAttribute('aria-current', 'page'); }
+      b.addEventListener('click', () => { page = target; render(true); });
+      pager.appendChild(b);
+    };
+
+    btn('‹ Sebelumnya', page - 1, { disabled: page === 1, aria: 'Halaman sebelumnya' });
+    for (let p = 1; p <= total; p++) btn(String(p), p, { active: p === page, aria: 'Halaman ' + p });
+    btn('Berikutnya ›', page + 1, { disabled: page === total, aria: 'Halaman berikutnya' });
+
+    if (scrollToTop) document.getElementById('karier').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  let lastSize = perPage();
+  window.addEventListener('resize', () => {
+    if (perPage() !== lastSize) { lastSize = perPage(); page = 1; render(false); }
+  });
+
+  render(false);
 })();
