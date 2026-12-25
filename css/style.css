@@ -1854,3 +1854,92 @@ footer {
     font-size: 12.5px;
   }
 }
+
+/* ===== Karier: label lokasi terpisah ===== */
+.job-location {
+  display: flex;
+  justify-content: space-between; /* WFO di kiri, kota di kanan */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.job-card .job-location .platform-tag {
+  margin: 0;
+  align-self: center;
+}
+.job-card .job-location .job-city {
+  border: none;
+  background: none;
+  padding-inline: 0;
+  text-align: right;
+}
+
+
+/* ===== Label TikTok ===== */
+.stats-partners {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 40px;
+  opacity: 0.75;
+}
+.stats-partners img {
+  width: auto;
+  height: auto;
+  max-width: min(130px, 40%);
+}
+.stats-partners span {
+  width: 1px;
+  height: 32px;
+  background: var(--line);
+}
+
+/* ===== Karier: label lokasi terpisah ===== */
+.job-location {
+  display: flex;
+  flex-wrap: wrap; /* kota turun ke bawah jika kartu sempit */
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 14px;
+}
+.job-card .job-location .platform-tag {
+  margin: 0;
+  align-self: center;
+}
+.job-card .job-location .job-city {
+  border: none;
+  background: none;
+  padding-inline: 0;
+}
+
+/* ===== Label TikTok ===== */
+.stats-partners {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 5vw, 40px);
+  margin-top: clamp(22px, 4vw, 40px);
+  opacity: 0.8;
+}
+.stats-partners img {
+  width: clamp(105px, 30vw, 140px);
+  min-width: 0;
+  height: auto;
+}
+.stats-partners span {
+  flex-shrink: 0;
+  width: 1px;
+  height: clamp(20px, 4vw, 32px);
+  background: var(--line);
+}
+
+@media (max-width: 600px) {
+  .job-location {
+    margin-bottom: 8px;
+  }
+  .job-card .job-location .job-city {
+    font-size: 8px;
+  }
+}
